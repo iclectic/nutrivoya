@@ -1773,4 +1773,30 @@ class AppLocalizationsHi extends AppLocalizations {
   String privacyVersion(String version) {
     return 'संस्करण $version';
   }
+
+  @override
+  String get labelCheckTitle => 'पैकेज का लेबल जाँचें';
+
+  @override
+  String get labelCheckConfirm => 'मैंने यह लेबल जाँच लिया';
+
+  @override
+  String get labelCheckHint =>
+      'पैकेज्ड भोजन तब तक लॉक रहता है जब तक आप सर्विंग और लेबल की पुष्टि नहीं करते।';
+
+  @override
+  String get labelCheckMissingEnergy =>
+      'इस सामुदायिक रिकॉर्ड में ऊर्जा नहीं है। लॉग करने से पहले लेबल की पुष्टि करें।';
+
+  @override
+  String get labelCheckImpossibleEnergy =>
+      'ऊर्जा 0–950 kcal प्रति 100 ग्राम से बाहर है। लेबल की पुष्टि करें।';
+
+  @override
+  String get labelCheckInconsistentMacros =>
+      'प्रोटीन, कार्बोहाइड्रेट और वसा 100 ग्राम में 110 ग्राम से अधिक हैं। लेबल की पुष्टि करें।';
+
+  @override
+  String get labelCheckEnergyMismatch =>
+      'कैलोरी मैक्रो से मेल नहीं खाती। लॉग करने से पहले लेबल की पुष्टि करें।';
 }

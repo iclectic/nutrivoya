@@ -918,5 +918,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "labelCheckTitle": "Check the package label",
+  "labelCheckConfirm": "I checked this label",
+  "labelCheckHint": "Packaged foods stay locked until you confirm the serving and the label.",
+  "labelCheckMissingEnergy": "Energy is missing on this crowdsourced record. Confirm the label before logging.",
+  "labelCheckImpossibleEnergy": "Energy is outside 0–950 kcal per 100 g. Confirm the label.",
+  "labelCheckInconsistentMacros": "Protein, carbohydrate and fat add up to more than 110 g per 100 g. Confirm the label.",
+  "labelCheckEnergyMismatch": "Calories do not line up with the macros on this record. Confirm the label before logging."
 }

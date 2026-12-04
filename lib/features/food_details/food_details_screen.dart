@@ -5,11 +5,14 @@ import 'package:go_router/go_router.dart';
 import '../../core/models/favourite_food.dart';
 import '../../core/models/food.dart';
 import '../../core/models/food_portion.dart';
+import '../../core/models/food_source.dart';
 import '../../core/models/meal_type.dart';
 import '../../core/models/nutrient.dart';
 import '../../core/models/nutrition_confidence.dart';
+import '../../core/services/packaged_label_check.dart';
 import '../../core/utils/nutrition_calculator.dart';
 import '../../shared/extensions/app_localizations_x.dart';
+import '../barcode/verified_packaged_store.dart';
 import '../diary/diary_providers.dart';
 import '../food/food_providers.dart';
 import '../tracking/tracking_providers.dart';
@@ -43,6 +46,8 @@ class _FoodDetailsScreenState extends ConsumerState<FoodDetailsScreen> {
   late double _selectedGrams;
   FoodPortion? _selectedPortion;
   int _quantity = 1;
+  bool? _labelOverride;
+  String? _labelOverrideId;
 
   @override
   void initState() {
@@ -97,6 +102,17 @@ class _FoodDetailsScreenState extends ConsumerState<FoodDetailsScreen> {
             portion: _selectedPortion,
             quantity: _quantity,
             fromPhotoEstimate: widget.fromPhotoEstimate,
+            labelConfirmed: _labelConfirmed(food),
+            onLabelConfirmed: (value) async {
+              setState(() {
+                _labelOverrideId = food.id;
+                _labelOverride = value;
+              });
+              if (value) {
+                await ref.read(verifiedPackagedStoreProvider).remember(food);
+                ref.read(verifiedPackagedRevisionProvider.notifier).state++;
+              }
+            },
             onSelectionChanged: (grams, portion, quantity) {
               setState(() {
                 _selectedGrams = grams;
@@ -109,6 +125,14 @@ class _FoodDetailsScreenState extends ConsumerState<FoodDetailsScreen> {
       ),
     );
   }
+
+  bool _labelConfirmed(Food food) {
+    if (food.source.type != FoodSourceType.packaged) return true;
+    if (_labelOverrideId == food.id && _labelOverride != null) {
+      return _labelOverride!;
+    }
+    return ref.read(verifiedPackagedStoreProvider).contains(food.id);
+  }
 }
 
 class _FoodDetailsBody extends ConsumerWidget {
@@ -118,6 +142,8 @@ class _FoodDetailsBody extends ConsumerWidget {
     required this.portion,
     required this.quantity,
     required this.onSelectionChanged,
+    required this.labelConfirmed,
+    required this.onLabelConfirmed,
     this.fromPhotoEstimate = false,
   });
 
@@ -126,6 +152,8 @@ class _FoodDetailsBody extends ConsumerWidget {
   final FoodPortion? portion;
   final int quantity;
   final bool fromPhotoEstimate;
+  final bool labelConfirmed;
+  final ValueChanged<bool> onLabelConfirmed;
   final void Function(double grams, FoodPortion? portion, int quantity)
       onSelectionChanged;
 
@@ -172,9 +200,21 @@ class _FoodDetailsBody extends ConsumerWidget {
           const SizedBox(height: 16),
         ],
         _SourceCard(food: food, l10n: l10n),
+        if (food.source.type == FoodSourceType.packaged) ...[
+          const SizedBox(height: 16),
+          _PackagedLabelCheckCard(
+            food: food,
+            confirmed: labelConfirmed,
+            onConfirmed: onLabelConfirmed,
+            l10n: l10n,
+          ),
+        ],
         const SizedBox(height: 24),
         FilledButton.icon(
-          onPressed: () => _showMealPicker(context, ref),
+          onPressed: food.source.type == FoodSourceType.packaged &&
+                  !labelConfirmed
+              ? null
+              : () => _showMealPicker(context, ref),
           icon: const Icon(Icons.add),
           label: Text(l10n.foodDetailsAddToMeal),
         ),
@@ -529,5 +569,63 @@ class _SourceCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class _PackagedLabelCheckCard extends StatelessWidget {
+  const _PackagedLabelCheckCard({
+    required this.food,
+    required this.confirmed,
+    required this.onConfirmed,
+    required this.l10n,
+  });
+
+  final Food food;
+  final bool confirmed;
+  final ValueChanged<bool> onConfirmed;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final issues = const PackagedLabelCheck().check(food).issues;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.labelCheckTitle,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              l10n.labelCheckHint,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            for (final issue in issues) ...[
+              const SizedBox(height: 8),
+              Text(_issueText(l10n, issue)),
+            ],
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: confirmed,
+              onChanged: (value) => onConfirmed(value ?? false),
+              title: Text(l10n.labelCheckConfirm),
+              controlAffinity: ListTileControlAffinity.leading,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String _issueText(AppLocalizations l10n, LabelIssue issue) {
+    return switch (issue) {
+      LabelIssue.missingEnergy => l10n.labelCheckMissingEnergy,
+      LabelIssue.impossibleEnergy => l10n.labelCheckImpossibleEnergy,
+      LabelIssue.inconsistentMacros => l10n.labelCheckInconsistentMacros,
+      LabelIssue.energyMismatch => l10n.labelCheckEnergyMismatch,
+    };
   }
 }

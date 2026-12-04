@@ -912,5 +912,12 @@
   "privacyPhotosBody": "La cámara lee códigos de barras y puede fotografiar una comida. Las fotos se usan en este dispositivo para describir un alimento. Nutrivoya no inventa calorías a partir de una imagen y no sube fotos de comidas de forma predeterminada.",
   "privacyDeleteTitle": "Eliminar tu cuenta",
   "privacyDeleteBody": "Eliminar la cuenta quita la cuenta remota si has iniciado sesión y luego borra el diario, el perfil, las recetas y los envíos de este dispositivo. Confirmas antes de que se borre algo.",
-  "privacyVersion": "Versión {version}"
+  "privacyVersion": "Versión {version}",
+  "labelCheckTitle": "Revisa la etiqueta",
+  "labelCheckConfirm": "Revisé esta etiqueta",
+  "labelCheckHint": "Los alimentos envasados siguen bloqueados hasta que confirmes la ración y la etiqueta.",
+  "labelCheckMissingEnergy": "Falta la energía en este registro colaborativo. Confirma la etiqueta antes de registrar.",
+  "labelCheckImpossibleEnergy": "La energía está fuera de 0–950 kcal por 100 g. Confirma la etiqueta.",
+  "labelCheckInconsistentMacros": "Proteínas, hidratos y grasas suman más de 110 g por 100 g. Confirma la etiqueta.",
+  "labelCheckEnergyMismatch": "Las calorías no coinciden con los macros. Confirma la etiqueta antes de registrar."
 }

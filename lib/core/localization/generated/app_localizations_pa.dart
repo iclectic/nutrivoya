@@ -1764,4 +1764,30 @@ class AppLocalizationsPa extends AppLocalizations {
   String privacyVersion(String version) {
     return 'ਸੰਸਕਰਣ $version';
   }
+
+  @override
+  String get labelCheckTitle => 'ਪੈਕੇਜ ਦਾ ਲੇਬਲ ਚੈੱਕ ਕਰੋ';
+
+  @override
+  String get labelCheckConfirm => 'ਮੈਂ ਇਹ ਲੇਬਲ ਚੈੱਕ ਕਰ ਲਿਆ';
+
+  @override
+  String get labelCheckHint =>
+      'ਪੈਕ ਕੀਤੇ ਭੋਜਨ ਉਦੋਂ ਤੱਕ ਲਾਕ ਰਹਿੰਦੇ ਹਨ ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਸਰਵਿੰਗ ਅਤੇ ਲੇਬਲ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰਦੇ।';
+
+  @override
+  String get labelCheckMissingEnergy =>
+      'ਇਸ ਭਾਈਚਾਰਕ ਰਿਕਾਰਡ ਵਿੱਚ ਊਰਜਾ ਨਹੀਂ ਹੈ। ਲੌਗ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਲੇਬਲ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।';
+
+  @override
+  String get labelCheckImpossibleEnergy =>
+      'ਊਰਜਾ 0–950 kcal ਪ੍ਰਤੀ 100 ਗ੍ਰਾਮ ਤੋਂ ਬਾਹਰ ਹੈ। ਲੇਬਲ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।';
+
+  @override
+  String get labelCheckInconsistentMacros =>
+      'ਪ੍ਰੋਟੀਨ, ਕਾਰਬੋਹਾਈਡਰੇਟ ਅਤੇ ਚਰਬੀ 100 ਗ੍ਰਾਮ ਵਿੱਚ 110 ਗ੍ਰਾਮ ਤੋਂ ਵੱਧ ਹਨ। ਲੇਬਲ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।';
+
+  @override
+  String get labelCheckEnergyMismatch =>
+      'ਕੈਲੋਰੀ ਮੈਕਰੋ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ। ਲੌਗ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਲੇਬਲ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।';
 }

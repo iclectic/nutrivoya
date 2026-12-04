@@ -3,13 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/food.dart';
 import '../food/data/open_food_facts_adapter.dart';
 import '../food/data/packaged_food_repository.dart';
+import 'offline_verified_packaged_repository.dart';
+import 'verified_packaged_store.dart';
 
 final openFoodFactsAdapterProvider = Provider<OpenFoodFactsAdapter>((ref) {
   return OpenFoodFactsAdapter();
 });
 
 final packagedFoodRepositoryProvider = Provider<PackagedFoodRepository>((ref) {
-  return ref.watch(openFoodFactsAdapterProvider);
+  return OfflineVerifiedPackagedRepository(
+    remote: ref.watch(openFoodFactsAdapterProvider),
+    store: ref.watch(verifiedPackagedStoreProvider),
+  );
 });
 
 /// Lookup state for a barcode scan / manual entry.

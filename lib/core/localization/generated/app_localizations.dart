@@ -3142,6 +3142,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version}'**
   String privacyVersion(String version);
+
+  /// No description provided for @labelCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the package label'**
+  String get labelCheckTitle;
+
+  /// No description provided for @labelCheckConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I checked this label'**
+  String get labelCheckConfirm;
+
+  /// No description provided for @labelCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Packaged foods stay locked until you confirm the serving and the label.'**
+  String get labelCheckHint;
+
+  /// No description provided for @labelCheckMissingEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy is missing on this crowdsourced record. Confirm the label before logging.'**
+  String get labelCheckMissingEnergy;
+
+  /// No description provided for @labelCheckImpossibleEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy is outside 0–950 kcal per 100 g. Confirm the label.'**
+  String get labelCheckImpossibleEnergy;
+
+  /// No description provided for @labelCheckInconsistentMacros.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein, carbohydrate and fat add up to more than 110 g per 100 g. Confirm the label.'**
+  String get labelCheckInconsistentMacros;
+
+  /// No description provided for @labelCheckEnergyMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories do not line up with the macros on this record. Confirm the label before logging.'**
+  String get labelCheckEnergyMismatch;
 }
 
 class _AppLocalizationsDelegate
