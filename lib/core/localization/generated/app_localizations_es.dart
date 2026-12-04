@@ -1794,4 +1794,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String privacyVersion(String version) {
     return 'Versión $version';
   }
+
+  @override
+  String get labelCheckTitle => 'Revisa la etiqueta';
+
+  @override
+  String get labelCheckConfirm => 'Revisé esta etiqueta';
+
+  @override
+  String get labelCheckHint =>
+      'Los alimentos envasados siguen bloqueados hasta que confirmes la ración y la etiqueta.';
+
+  @override
+  String get labelCheckMissingEnergy =>
+      'Falta la energía en este registro colaborativo. Confirma la etiqueta antes de registrar.';
+
+  @override
+  String get labelCheckImpossibleEnergy =>
+      'La energía está fuera de 0–950 kcal por 100 g. Confirma la etiqueta.';
+
+  @override
+  String get labelCheckInconsistentMacros =>
+      'Proteínas, hidratos y grasas suman más de 110 g por 100 g. Confirma la etiqueta.';
+
+  @override
+  String get labelCheckEnergyMismatch =>
+      'Las calorías no coinciden con los macros. Confirma la etiqueta antes de registrar.';
 }

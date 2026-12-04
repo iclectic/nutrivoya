@@ -1796,4 +1796,30 @@ class AppLocalizationsFr extends AppLocalizations {
   String privacyVersion(String version) {
     return 'Version $version';
   }
+
+  @override
+  String get labelCheckTitle => 'Vérifiez l\'étiquette';
+
+  @override
+  String get labelCheckConfirm => 'J\'ai vérifié cette étiquette';
+
+  @override
+  String get labelCheckHint =>
+      'Les aliments emballés restent verrouillés tant que vous n\'avez pas confirmé la portion et l\'étiquette.';
+
+  @override
+  String get labelCheckMissingEnergy =>
+      'L\'énergie manque sur cette fiche participative. Confirmez l\'étiquette avant d\'enregistrer.';
+
+  @override
+  String get labelCheckImpossibleEnergy =>
+      'L\'énergie est hors de 0–950 kcal pour 100 g. Confirmez l\'étiquette.';
+
+  @override
+  String get labelCheckInconsistentMacros =>
+      'Protéines, glucides et lipides dépassent 110 g pour 100 g. Confirmez l\'étiquette.';
+
+  @override
+  String get labelCheckEnergyMismatch =>
+      'Les calories ne correspondent pas aux macronutriments. Confirmez l\'étiquette avant d\'enregistrer.';
 }

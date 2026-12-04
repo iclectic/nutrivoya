@@ -1780,4 +1780,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String privacyVersion(String version) {
     return 'Version $version';
   }
+
+  @override
+  String get labelCheckTitle => 'Check the package label';
+
+  @override
+  String get labelCheckConfirm => 'I checked this label';
+
+  @override
+  String get labelCheckHint =>
+      'Packaged foods stay locked until you confirm the serving and the label.';
+
+  @override
+  String get labelCheckMissingEnergy =>
+      'Energy is missing on this crowdsourced record. Confirm the label before logging.';
+
+  @override
+  String get labelCheckImpossibleEnergy =>
+      'Energy is outside 0–950 kcal per 100 g. Confirm the label.';
+
+  @override
+  String get labelCheckInconsistentMacros =>
+      'Protein, carbohydrate and fat add up to more than 110 g per 100 g. Confirm the label.';
+
+  @override
+  String get labelCheckEnergyMismatch =>
+      'Calories do not line up with the macros on this record. Confirm the label before logging.';
 }

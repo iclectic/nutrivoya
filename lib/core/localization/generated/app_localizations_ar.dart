@@ -1759,4 +1759,30 @@ class AppLocalizationsAr extends AppLocalizations {
   String privacyVersion(String version) {
     return 'الإصدار $version';
   }
+
+  @override
+  String get labelCheckTitle => 'تحقق من ملصق العبوة';
+
+  @override
+  String get labelCheckConfirm => 'تحققت من هذا الملصق';
+
+  @override
+  String get labelCheckHint =>
+      'تبقى الأطعمة المعلبة مقفلة حتى تؤكد الحصة والملصق.';
+
+  @override
+  String get labelCheckMissingEnergy =>
+      'الطاقة غير موجودة في هذا السجل الجماعي. أكد الملصق قبل التسجيل.';
+
+  @override
+  String get labelCheckImpossibleEnergy =>
+      'الطاقة خارج 0–950 سعرة لكل 100 غ. أكد الملصق.';
+
+  @override
+  String get labelCheckInconsistentMacros =>
+      'البروتين والكربوهيدرات والدهون تتجاوز 110 غ لكل 100 غ. أكد الملصق.';
+
+  @override
+  String get labelCheckEnergyMismatch =>
+      'السعرات لا تتوافق مع المغذيات الكبرى. أكد الملصق قبل التسجيل.';
 }
