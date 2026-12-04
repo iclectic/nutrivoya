@@ -100,6 +100,8 @@ class EnergyRequirementService {
       tdee: tdee,
       physio: profile.physiologicalInput,
       reproductive: profile.reproductiveContext,
+      ageYears: profile.ageYears,
+      bmi: bmi,
       warnings: warnings,
       notes: notes,
     );
@@ -171,6 +173,8 @@ class EnergyRequirementService {
     required double tdee,
     required PhysiologicalInput physio,
     required ReproductiveContext reproductive,
+    required int ageYears,
+    required double bmi,
     required List<EnergyWarningCode> warnings,
     required List<String> notes,
   }) {
@@ -189,6 +193,18 @@ class EnergyRequirementService {
           // Safety scope: aggressive weight-loss targets are not applied
           // during pregnancy or breastfeeding. Do not invent a pregnancy
           // calorie bonus — maintenance is the ceiling we will show.
+          target = tdee;
+          break;
+        }
+        if (ageYears < 18) {
+          warnings.add(EnergyWarningCode.lossDisabledUnderAge);
+          notes.add('energyNoteLossDisabledUnderAge');
+          target = tdee;
+          break;
+        }
+        if (bmi < 18.5) {
+          // The low-weight warning is recorded by the caller. Maintenance
+          // is the ceiling; no extra calories are invented.
           target = tdee;
           break;
         }

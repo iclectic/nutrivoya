@@ -461,7 +461,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get energyNoteLoseWhileLowWeight =>
-      'आपकी प्रोफ़ाइल कम शरीर वजन का संकेत देती है। तीव्र वजन घटाना अनुशंसित नहीं है — ज़रूरत हो तो योग्य सहायता लें।';
+      'आपकी प्रोफ़ाइल कम शरीर वजन का संकेत देती है। वजन घटाने का कैलोरी लक्ष्य लागू नहीं होता। दिखाया गया आंकड़ा रखरखाव का अनुमान है। ज़रूरत हो तो योग्य सहायता लें।';
 
   @override
   String get energyNoteDeficitCapped =>
@@ -1799,4 +1799,8 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get labelCheckEnergyMismatch =>
       'कैलोरी मैक्रो से मेल नहीं खाती। लॉग करने से पहले लेबल की पुष्टि करें।';
+
+  @override
+  String get energyNoteLossDisabledUnderAge =>
+      '18 वर्ष से कम आयु पर वजन घटाने के कैलोरी लक्ष्य बंद रहते हैं। दिखाया गया आंकड़ा रखरखाव का अनुमान है, चिकित्सकीय सलाह नहीं।';
 }

@@ -199,7 +199,7 @@
   "energyNoteEstimateDisclaimer": "El gasto calculado es una estimación. Tus necesidades reales pueden variar.",
   "energyNotePhysiologicalUnspecified": "Sin un parámetro fisiológico, promediamos las ecuaciones estándar. La confianza es menor.",
   "energyNoteAgeOutsideAdultRange": "Las ecuaciones energéticas son menos fiables fuera de las edades adultas típicas. Considera orientación profesional.",
-  "energyNoteLoseWhileLowWeight": "Tu perfil sugiere un peso corporal bajo. No se recomienda una pérdida de peso agresiva — busca apoyo cualificado si lo necesitas.",
+  "energyNoteLoseWhileLowWeight": "Tu perfil sugiere un peso corporal bajo. El objetivo de pérdida de peso no se aplica. El número mostrado es una estimación de mantenimiento. Busca apoyo cualificado si lo necesitas.",
   "energyNoteDeficitCapped": "Limitamos el déficit calórico a un ritmo más seguro. No se admiten dietas extremas.",
   "energyNoteFloorApplied": "Tu objetivo se elevó a una ingesta energética mínima por seguridad.",
   "energyNoteTrackOnly": "Elegiste solo registrar. Las cifras siguientes son estimaciones de mantenimiento de referencia.",
@@ -919,5 +919,6 @@
   "labelCheckMissingEnergy": "Falta la energía en este registro colaborativo. Confirma la etiqueta antes de registrar.",
   "labelCheckImpossibleEnergy": "La energía está fuera de 0–950 kcal por 100 g. Confirma la etiqueta.",
   "labelCheckInconsistentMacros": "Proteínas, hidratos y grasas suman más de 110 g por 100 g. Confirma la etiqueta.",
-  "labelCheckEnergyMismatch": "Las calorías no coinciden con los macros. Confirma la etiqueta antes de registrar."
+  "labelCheckEnergyMismatch": "Las calorías no coinciden con los macros. Confirma la etiqueta antes de registrar.",
+  "energyNoteLossDisabledUnderAge": "Los objetivos de pérdida de peso se desactivan antes de los 18 años. El número mostrado es una estimación de mantenimiento, no un consejo médico."
 }

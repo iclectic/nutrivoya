@@ -11,14 +11,26 @@ Western packaged foods, and to evaluate food by its actual nutritional
 composition, preparation, portion and dietary context — never by cultural
 stereotype.
 
-This repository currently contains **Milestones 1–22**:
+This repository currently contains **Milestones 1–23**:
 Foundation through Submission Review, Micronutrient Tracking,
 Cultural Meal Suggestions, Nutrition Education / Public Catalog,
 on-device photo recognition (tokens → structured lookup),
 store-readiness polish (privacy notice, account deletion, pregnancy
 guardrail), phonetic search for romanized spellings, a packaged
-label check before a barcode food can be logged, and personal recipes
-in search and the diary.
+label check before a barcode food can be logged, personal recipes
+in search and the diary, and weight-loss targets turned off under 18
+and at a low BMI.
+
+## Status — Milestone 23 (No loss target under 18 or low BMI)
+
+Milestone 23 turns off the calorie deficit when a lose-weight goal would
+be unsafe to apply:
+
+- Under 18, the target stays at the maintenance estimate
+- BMI under 18.5 does the same
+- Ages 18 and over, including over 80, can still use a capped deficit
+- A gain or muscle goal still adds its surplus
+- No extra calories are invented for pregnancy, childhood, or low weight
 
 ## Status — Milestone 22 (Recipes in search and the diary)
 
@@ -541,12 +553,12 @@ Nutrivoya is a wellness and nutrition-tracking app. It does not diagnose or
 treat disease. For high-risk circumstances (eating disorders, pregnancy
 complications, severe underweight, children, significant chronic illness,
 medically prescribed diets) the app encourages appropriate professional
-guidance. Aggressive weight-loss targets are not enabled when someone opts in
-to pregnancy or breastfeeding.
+guidance. Aggressive weight-loss targets are not enabled for pregnancy,
+breastfeeding, ages under 18, or a BMI under 18.5.
 
 ## Next milestone
 
-Core milestones 1–22 are implemented. What still needs a person, not more
+Core milestones 1–23 are implemented. What still needs a person, not more
 app logic: store listing copy, screenshots, signing keys, and applying
 `supabase/migrations/0005_delete_own_account.sql` before remote account
 deletion can succeed. Nutrition stays user-confirmed and structured.

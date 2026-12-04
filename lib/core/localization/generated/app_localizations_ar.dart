@@ -458,7 +458,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get energyNoteLoseWhileLowWeight =>
-      'يشير ملفك إلى وزن جسم منخفض. لا يُنصح بفقدان الوزن العدواني — اطلب دعمًا مؤهلاً عند الحاجة.';
+      'يشير ملفك إلى وزن جسم منخفض. لا يُطبَّق هدف خسارة الوزن. الرقم المعروض تقدير للمحافظة على الوزن. اطلب دعمًا مؤهلاً عند الحاجة.';
 
   @override
   String get energyNoteDeficitCapped =>
@@ -1785,4 +1785,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get labelCheckEnergyMismatch =>
       'السعرات لا تتوافق مع المغذيات الكبرى. أكد الملصق قبل التسجيل.';
+
+  @override
+  String get energyNoteLossDisabledUnderAge =>
+      'تُوقف أهداف خسارة الوزن قبل سن 18. الرقم المعروض تقدير للمحافظة على الوزن، وليس نصيحة طبية.';
 }

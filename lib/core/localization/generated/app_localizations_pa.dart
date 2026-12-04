@@ -460,7 +460,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get energyNoteLoseWhileLowWeight =>
-      'ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਘੱਟ ਸਰੀਰ ਭਾਰ ਦਾ ਸੰਕੇਤ ਦਿੰਦੀ ਹੈ। ਤੇਜ਼ ਭਾਰ ਘਟਾਉਣਾ ਸਿਫਾਰਸ਼ੀ ਨਹੀਂ — ਲੋੜ ਹੋਵੇ ਤਾਂ ਯੋਗ ਸਹਾਇਤਾ ਲਓ।';
+      'ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਘੱਟ ਸਰੀਰ ਭਾਰ ਦਾ ਸੰਕੇਤ ਦਿੰਦੀ ਹੈ। ਭਾਰ ਘਟਾਉਣ ਦਾ ਕੈਲੋਰੀ ਟੀਚਾ ਲਾਗੂ ਨਹੀਂ ਹੁੰਦਾ। ਦਿਖਾਇਆ ਅੰਕ ਰੱਖ-ਰਖਾਅ ਦਾ ਅੰਦਾਜ਼ਾ ਹੈ। ਲੋੜ ਹੋਵੇ ਤਾਂ ਯੋਗ ਸਹਾਇਤਾ ਲਓ।';
 
   @override
   String get energyNoteDeficitCapped =>
@@ -1790,4 +1790,8 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get labelCheckEnergyMismatch =>
       'ਕੈਲੋਰੀ ਮੈਕਰੋ ਨਾਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ। ਲੌਗ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਲੇਬਲ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।';
+
+  @override
+  String get energyNoteLossDisabledUnderAge =>
+      '18 ਸਾਲ ਤੋਂ ਘੱਟ ਉਮਰ ਤੇ ਭਾਰ ਘਟਾਉਣ ਦੇ ਕੈਲੋਰੀ ਟੀਚੇ ਬੰਦ ਰਹਿੰਦੇ ਹਨ। ਦਿਖਾਇਆ ਅੰਕ ਰੱਖ-ਰਖਾਅ ਦਾ ਅੰਦਾਜ਼ਾ ਹੈ, ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ।';
 }

@@ -563,6 +563,38 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                 ),
                           ),
                         ],
+                        if (estimate.warningCodes.contains(
+                          EnergyWarningCode.lossDisabledUnderAge,
+                        )) ...[
+                          const SizedBox(height: 12),
+                          Text(
+                            l10n.energyNoteLossDisabledUnderAge,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
+                                ),
+                          ),
+                        ],
+                        if (estimate.warningCodes.contains(
+                          EnergyWarningCode.loseWhileLowWeight,
+                        )) ...[
+                          const SizedBox(height: 12),
+                          Text(
+                            l10n.energyNoteLoseWhileLowWeight,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
+                                ),
+                          ),
+                        ],
                         const SizedBox(height: 12),
                         Text(
                           l10n.goalsEstimateDisclaimer,
