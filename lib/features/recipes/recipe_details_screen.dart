@@ -24,7 +24,7 @@ class RecipeDetailsScreen extends ConsumerWidget {
       );
     }
 
-    final kcal = recipe.caloriesPerServing?.round() ?? 0;
+    final kcal = recipe.caloriesPerServing;
 
     return Scaffold(
       appBar: AppBar(
@@ -74,7 +74,9 @@ class RecipeDetailsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              l10n.recipesPerServingKcal(kcal),
+              kcal == null
+                  ? l10n.foodDetailsNoData
+                  : l10n.recipesPerServingKcal(kcal.round()),
               style: Theme.of(context).textTheme.headlineMedium,
             ),
             const SizedBox(height: 4),
@@ -90,6 +92,14 @@ class RecipeDetailsScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 8),
+            FilledButton.icon(
+              onPressed: () => context.push(
+                '/food/${Uri.encodeComponent(recipe.foodId)}',
+              ),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.foodDetailsAddToMeal),
+            ),
+            const SizedBox(height: 12),
             Text(
               l10n.recipesCalculationNote,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(

@@ -11,13 +11,25 @@ Western packaged foods, and to evaluate food by its actual nutritional
 composition, preparation, portion and dietary context — never by cultural
 stereotype.
 
-This repository currently contains **Milestones 1–21**:
+This repository currently contains **Milestones 1–22**:
 Foundation through Submission Review, Micronutrient Tracking,
 Cultural Meal Suggestions, Nutrition Education / Public Catalog,
 on-device photo recognition (tokens → structured lookup),
 store-readiness polish (privacy notice, account deletion, pregnancy
-guardrail), phonetic search for romanized spellings, and a packaged
-label check before a barcode food can be logged.
+guardrail), phonetic search for romanized spellings, a packaged
+label check before a barcode food can be logged, and personal recipes
+in search and the diary.
+
+## Status — Milestone 22 (Recipes in search and the diary)
+
+Milestone 22 lets a saved personal recipe be found and logged with the
+nutrition already calculated from its ingredients:
+
+- Search includes each recipe as `recipe:<id>`
+- Food details and **Add to meal** use that record, so the diary stores
+  a snapshot of the structured numbers
+- Missing ingredient nutrients stay missing. A recipe with no energy
+  shows nutrition as unavailable
 
 ## Status — Milestone 21 (Packaged label check)
 
@@ -534,7 +546,7 @@ to pregnancy or breastfeeding.
 
 ## Next milestone
 
-Core milestones 1–21 are implemented. What still needs a person, not more
+Core milestones 1–22 are implemented. What still needs a person, not more
 app logic: store listing copy, screenshots, signing keys, and applying
 `supabase/migrations/0005_delete_own_account.sql` before remote account
 deletion can succeed. Nutrition stays user-confirmed and structured.

@@ -34,10 +34,12 @@ class CompositeFoodRepository implements FoodRepository {
     UsdaFoodDataCentralAdapter? usdaAdapter,
     PackagedFoodRepository? packagedFoodRepository,
     List<Food> Function()? userFoods,
+    List<Food> Function()? recipeFoods,
   })  : _searchService = searchService,
         _usdaAdapter = usdaAdapter,
         _packaged = packagedFoodRepository,
-        _userFoods = userFoods;
+        _userFoods = userFoods,
+        _recipeFoods = recipeFoods;
 
   final FoodSearchService _searchService;
   final UsdaFoodDataCentralAdapter? _usdaAdapter;
@@ -45,6 +47,9 @@ class CompositeFoodRepository implements FoodRepository {
 
   /// Optional personal-library foods (user-submitted, pending review).
   final List<Food> Function()? _userFoods;
+
+  /// Personal recipes, already converted to foods with snapshotted nutrition.
+  final List<Food> Function()? _recipeFoods;
 
   @override
   Future<List<FoodSearchResult>> search(
@@ -54,6 +59,7 @@ class CompositeFoodRepository implements FoodRepository {
   }) async {
     final local = LocalFoodDataset.all();
     final user = _userFoods?.call() ?? const <Food>[];
+    final recipes = _recipeFoods?.call() ?? const <Food>[];
 
     List<Food> remote = const [];
     if (_usdaAdapter != null && _usdaAdapter.isConfigured) {
@@ -86,7 +92,7 @@ class CompositeFoodRepository implements FoodRepository {
       // Fall through so a user-submitted barcode alias can still match.
     }
 
-    final merged = [...local, ...user, ...remote];
+    final merged = [...local, ...user, ...recipes, ...remote];
     return _searchService.search(
       query,
       merged,
@@ -98,7 +104,8 @@ class CompositeFoodRepository implements FoodRepository {
   @override
   Future<Food?> getById(String id) async {
     // Local ids have no prefix; USDA ids are prefixed with 'usda:';
-    // packaged (Open Food Facts) ids with 'off:'; user submissions 'user:'.
+    // packaged (Open Food Facts) ids with 'off:'; personal recipes 'recipe:';
+    // user submissions 'user:'.
     if (id.startsWith('usda:')) {
       if (_usdaAdapter == null || !_usdaAdapter.isConfigured) return null;
       try {
@@ -118,6 +125,13 @@ class CompositeFoodRepository implements FoodRepository {
         }
         return null;
       }
+    }
+    if (id.startsWith('recipe:')) {
+      final recipes = _recipeFoods?.call() ?? const <Food>[];
+      for (final food in recipes) {
+        if (food.id == id) return food;
+      }
+      return null;
     }
     if (id.startsWith('user:')) {
       final users = _userFoods?.call() ?? const <Food>[];
