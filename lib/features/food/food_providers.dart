@@ -6,6 +6,7 @@ import '../../features/profile/profile_controller.dart';
 import '../add_product/add_product_providers.dart';
 import '../barcode/barcode_providers.dart';
 import '../diary/diary_providers.dart';
+import '../recipes/recipe_providers.dart';
 import 'data/usda_food_data_central_adapter.dart';
 import 'food_repository.dart';
 import 'food_search_service.dart';
@@ -22,12 +23,16 @@ final foodRepositoryProvider = Provider<FoodRepository>(
   (ref) {
     // Watch revision so search picks up newly published user foods.
     ref.watch(productSubmissionsRevisionProvider);
+    ref.watch(recipesRevisionProvider);
     final userFoods = ref.watch(publishedUserFoodsProvider);
+    final recipeFoods =
+        ref.watch(recipesProvider).map((recipe) => recipe.asFood()).toList();
     return CompositeFoodRepository(
       searchService: ref.watch(foodSearchServiceProvider),
       usdaAdapter: ref.watch(usdaAdapterProvider),
       packagedFoodRepository: ref.watch(packagedFoodRepositoryProvider),
       userFoods: () => userFoods,
+      recipeFoods: () => recipeFoods,
     );
   },
 );

@@ -1,5 +1,9 @@
 import 'package:flutter/foundation.dart';
 
+import 'food.dart';
+import 'food_name.dart';
+import 'food_portion.dart';
+import 'food_source.dart';
 import 'nutrient.dart';
 import 'nutrition_confidence.dart';
 import 'recipe_ingredient.dart';
@@ -55,6 +59,46 @@ class Recipe {
 
   double? get caloriesPerServing =>
       nutrientPerServing(NutrientCode.energyKcal);
+
+  /// Food id used when this recipe is searched or logged.
+  String get foodId => id.startsWith('recipe:') ? id : 'recipe:$id';
+
+  /// Snapshot of this recipe as a food.
+  ///
+  /// Nutrient amounts are the ones already calculated from ingredients.
+  /// Missing nutrients stay absent.
+  Food asFood() {
+    final nutrients = <NutrientCode, NutrientAmount>{};
+    for (final entry in nutrientsPer100g.entries) {
+      final amount = entry.value;
+      if (amount == null) continue;
+      nutrients[entry.key] = NutrientAmount(
+        code: entry.key,
+        amountPer100g: amount,
+      );
+    }
+    final serving = gramsPerServing;
+    return Food(
+      id: foodId,
+      canonicalName: name,
+      foodType: FoodType.composite,
+      cuisine: cuisine,
+      defaultServingGrams: serving > 0 ? serving : null,
+      names: [
+        FoodName(name: name, nameType: NameType.primary),
+      ],
+      portions: serving > 0
+          ? [FoodPortion(name: '1 serving', grams: serving)]
+          : const <FoodPortion>[],
+      nutrientsPer100g: nutrients,
+      source: FoodSource(
+        type: FoodSourceType.recipeEstimated,
+        name: 'Personal recipe',
+        reference: id,
+        confidence: confidence,
+      ),
+    );
+  }
 
   Recipe copyWith({
     String? id,
