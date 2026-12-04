@@ -149,6 +149,8 @@ class GoalsScreen extends ConsumerWidget {
         return l10n.energyNoteTrackOnly;
       case EnergyWarningCode.lossDisabledReproductive:
         return l10n.energyNoteLossDisabledReproductive;
+      case EnergyWarningCode.lossDisabledUnderAge:
+        return l10n.energyNoteLossDisabledUnderAge;
     }
   }
 }

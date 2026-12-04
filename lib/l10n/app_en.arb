@@ -200,7 +200,7 @@
   "energyNoteEstimateDisclaimer": "Calculated expenditure is an estimate. Your actual needs may vary.",
   "energyNotePhysiologicalUnspecified": "Without a physiological calculation input, we averaged standard equations. Confidence is lower.",
   "energyNoteAgeOutsideAdultRange": "Energy equations are less reliable outside typical adult ages. Consider professional guidance.",
-  "energyNoteLoseWhileLowWeight": "Your profile suggests a low body weight. Aggressive weight loss is not recommended — please seek qualified support if needed.",
+  "energyNoteLoseWhileLowWeight": "Your profile suggests a low body weight. The weight-loss calorie target is not applied. The number shown is a maintenance estimate. Please seek qualified support if needed.",
   "energyNoteDeficitCapped": "We limited the calorie deficit to a safer rate. Crash dieting is not supported.",
   "energyNoteFloorApplied": "Your target was raised to a minimum energy intake for safety.",
   "energyNoteTrackOnly": "You chose to track food only. The numbers below are maintenance estimates for reference.",
@@ -925,5 +925,6 @@
   "labelCheckMissingEnergy": "Energy is missing on this crowdsourced record. Confirm the label before logging.",
   "labelCheckImpossibleEnergy": "Energy is outside 0–950 kcal per 100 g. Confirm the label.",
   "labelCheckInconsistentMacros": "Protein, carbohydrate and fat add up to more than 110 g per 100 g. Confirm the label.",
-  "labelCheckEnergyMismatch": "Calories do not line up with the macros on this record. Confirm the label before logging."
+  "labelCheckEnergyMismatch": "Calories do not line up with the macros on this record. Confirm the label before logging.",
+  "energyNoteLossDisabledUnderAge": "Weight-loss calorie targets are turned off under 18. The number shown is a maintenance estimate, not medical advice."
 }

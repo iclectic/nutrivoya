@@ -134,7 +134,7 @@ void main() {
       );
     });
 
-    test('lose while low BMI raises a warning', () {
+    test('lose while low BMI raises a warning and keeps maintenance', () {
       final result = service.estimate(
         profile(
           height: 170,
@@ -146,6 +146,47 @@ void main() {
         result.warningCodes,
         contains(EnergyWarningCode.loseWhileLowWeight),
       );
+      expect(result.calorieTargetKcal, result.tdeeKcal);
+      expect(result.appliedDeficitKcal, isNull);
+    });
+
+    test('under 18 does not get a weight-loss deficit', () {
+      final adult = service.estimate(
+        profile(age: 30, goal: NutritionGoal.loseWeight),
+      );
+      final child = service.estimate(
+        profile(age: 15, goal: NutritionGoal.loseWeight),
+      );
+      expect(child.calorieTargetKcal, child.tdeeKcal);
+      expect(child.appliedDeficitKcal, isNull);
+      expect(child.calorieTargetKcal, greaterThan(adult.calorieTargetKcal!));
+      expect(
+        child.warningCodes,
+        contains(EnergyWarningCode.lossDisabledUnderAge),
+      );
+    });
+
+    test('age 18 and older adults can still use a loss target', () {
+      final eighteen = service.estimate(
+        profile(age: 18, goal: NutritionGoal.loseWeight),
+      );
+      final older = service.estimate(
+        profile(age: 85, goal: NutritionGoal.loseWeight),
+      );
+      expect(eighteen.appliedDeficitKcal, isNotNull);
+      expect(older.appliedDeficitKcal, isNotNull);
+      expect(
+        older.warningCodes,
+        isNot(contains(EnergyWarningCode.lossDisabledUnderAge)),
+      );
+    });
+
+    test('under 18 can still use a gain surplus', () {
+      final result = service.estimate(
+        profile(age: 16, goal: NutritionGoal.gainWeight),
+      );
+      expect(result.appliedSurplusKcal, isNotNull);
+      expect(result.calorieTargetKcal, greaterThan(result.tdeeKcal));
     });
 
     test('pregnancy opt-in disables a weight-loss deficit', () {

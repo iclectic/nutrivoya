@@ -466,7 +466,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get energyNoteLoseWhileLowWeight =>
-      'Votre profil suggère un poids corporel bas. Une perte de poids agressive n\'est pas recommandée — cherchez un soutien qualifié si besoin.';
+      'Votre profil suggère un poids corporel bas. L\'objectif de perte de poids n\'est pas appliqué. Le nombre affiché est une estimation de maintien. Cherchez un soutien qualifié si besoin.';
 
   @override
   String get energyNoteDeficitCapped =>
@@ -1822,4 +1822,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get labelCheckEnergyMismatch =>
       'Les calories ne correspondent pas aux macronutriments. Confirmez l\'étiquette avant d\'enregistrer.';
+
+  @override
+  String get energyNoteLossDisabledUnderAge =>
+      'Les objectifs de perte de poids sont désactivés avant 18 ans. Le nombre affiché est une estimation de maintien, pas un avis médical.';
 }

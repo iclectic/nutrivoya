@@ -81,4 +81,7 @@ enum EnergyWarningCode {
 
   /// Pregnancy or breastfeeding opt-in: no aggressive weight-loss target.
   lossDisabledReproductive,
+
+  /// Under 18: no aggressive weight-loss target.
+  lossDisabledUnderAge,
 }

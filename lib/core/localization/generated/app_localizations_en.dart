@@ -464,7 +464,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get energyNoteLoseWhileLowWeight =>
-      'Your profile suggests a low body weight. Aggressive weight loss is not recommended — please seek qualified support if needed.';
+      'Your profile suggests a low body weight. The weight-loss calorie target is not applied. The number shown is a maintenance estimate. Please seek qualified support if needed.';
 
   @override
   String get energyNoteDeficitCapped =>
@@ -1806,4 +1806,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get labelCheckEnergyMismatch =>
       'Calories do not line up with the macros on this record. Confirm the label before logging.';
+
+  @override
+  String get energyNoteLossDisabledUnderAge =>
+      'Weight-loss calorie targets are turned off under 18. The number shown is a maintenance estimate, not medical advice.';
 }

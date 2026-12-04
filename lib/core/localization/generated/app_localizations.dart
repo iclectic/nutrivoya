@@ -949,7 +949,7 @@ abstract class AppLocalizations {
   /// No description provided for @energyNoteLoseWhileLowWeight.
   ///
   /// In en, this message translates to:
-  /// **'Your profile suggests a low body weight. Aggressive weight loss is not recommended — please seek qualified support if needed.'**
+  /// **'Your profile suggests a low body weight. The weight-loss calorie target is not applied. The number shown is a maintenance estimate. Please seek qualified support if needed.'**
   String get energyNoteLoseWhileLowWeight;
 
   /// No description provided for @energyNoteDeficitCapped.
@@ -3184,6 +3184,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Calories do not line up with the macros on this record. Confirm the label before logging.'**
   String get labelCheckEnergyMismatch;
+
+  /// No description provided for @energyNoteLossDisabledUnderAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight-loss calorie targets are turned off under 18. The number shown is a maintenance estimate, not medical advice.'**
+  String get energyNoteLossDisabledUnderAge;
 }
 
 class _AppLocalizationsDelegate
