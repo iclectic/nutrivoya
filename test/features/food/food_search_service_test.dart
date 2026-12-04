@@ -100,6 +100,41 @@ void main() {
       expect(jollofIndex, lessThan(whiteRiceIndex));
     });
 
+    test('phonetic spelling variant resolves dhaal to lentils', () {
+      final results = service.search('dhaal', foods);
+      expect(results.map((r) => r.food.id), contains('lentils-cooked'));
+      final hit = results.firstWhere((r) => r.food.id == 'lentils-cooked');
+      expect(hit.matchKind, SearchMatchKind.phonetic);
+    });
+
+    test('phonetic spelling variant resolves chapatti to roti', () {
+      final results = service.search('chapatti', foods);
+      expect(results.first.food.id, 'roti-whole-wheat');
+      expect(results.first.matchKind, SearchMatchKind.phonetic);
+    });
+
+    test('recent foods rank first within the same match tier', () {
+      final plain = service.search('rice', foods);
+      final boosted = service.search(
+        'rice',
+        foods,
+        recentFoodIds: {'rice-white-cooked'},
+      );
+      final plainWhite =
+          plain.indexWhere((r) => r.food.id == 'rice-white-cooked');
+      final boostedWhite =
+          boosted.indexWhere((r) => r.food.id == 'rice-white-cooked');
+      expect(plainWhite, greaterThan(0));
+      expect(boostedWhite, 0);
+    });
+
+    test('nameFor returns a translation and falls back otherwise', () {
+      final rice = LocalFoodDataset.byId('rice-white-cooked')!;
+      expect(rice.nameFor('fr'), 'riz cuit');
+      expect(rice.nameFor('en'), rice.displayName);
+      expect(rice.nameFor('zu'), rice.displayName);
+    });
+
     test('deduplicates by food id', () {
       final results = service.search('roti', foods);
       final ids = results.map((r) => r.food.id).toList();

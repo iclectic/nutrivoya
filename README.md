@@ -11,12 +11,24 @@ Western packaged foods, and to evaluate food by its actual nutritional
 composition, preparation, portion and dietary context — never by cultural
 stereotype.
 
-This repository currently contains **Milestones 1–19**:
+This repository currently contains **Milestones 1–20**:
 Foundation through Submission Review, Micronutrient Tracking,
 Cultural Meal Suggestions, Nutrition Education / Public Catalog,
 on-device photo recognition (tokens → structured lookup), and
 store-readiness polish (privacy notice, account deletion, pregnancy
-guardrail).
+guardrail), and phonetic search for romanized spellings.
+
+## Status — Milestone 20 (Phonetic search)
+
+Milestone 20 makes romanized spellings and the UI language meet the food
+people already logged:
+
+- `FoodName.phoneticKey` folds long vowels and aspirated consonants
+  (`dhaal` / `daal` / `dal`, `chapatti` / `chapati`)
+- Phonetic hits rank just under an exact alias and never replace one
+- Recently logged foods sort first inside the same match tier
+- `Food.nameFor` shows a stored translation in the current language and
+  falls back to the primary name when none exists
 
 ## Status — Milestone 19 (Store readiness)
 
@@ -509,7 +521,7 @@ to pregnancy or breastfeeding.
 
 ## Next milestone
 
-Core milestones 1–19 are implemented. What still needs a person, not more
+Core milestones 1–20 are implemented. What still needs a person, not more
 app logic: store listing copy, screenshots, signing keys, and applying
 `supabase/migrations/0005_delete_own_account.sql` before remote account
 deletion can succeed. Nutrition stays user-confirmed and structured.
