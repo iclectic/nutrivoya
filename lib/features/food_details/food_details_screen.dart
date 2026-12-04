@@ -296,7 +296,10 @@ class _Header extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(food.displayName, style: Theme.of(context).textTheme.headlineSmall),
+        Text(
+          food.nameFor(Localizations.localeOf(context).languageCode),
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
         if (food.canonicalName != food.displayName)
           Text(food.canonicalName,
               style: Theme.of(context).textTheme.bodySmall?.copyWith(

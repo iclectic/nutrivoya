@@ -79,6 +79,26 @@ class Food {
         ...names.map((n) => n.name),
       ];
 
+  /// Name in [languageCode] when a translation exists, otherwise [displayName].
+  ///
+  /// Does not invent a translation. Missing languages fall back to the
+  /// primary display name.
+  String nameFor(String? languageCode) {
+    if (languageCode == null || languageCode.isEmpty) return displayName;
+    final lang = languageCode.toLowerCase();
+    FoodName? translation;
+    FoodName? transliteration;
+    for (final n in names) {
+      if (n.languageCode?.toLowerCase() != lang) continue;
+      if (n.nameType == NameType.primary || n.nameType == NameType.translation) {
+        translation ??= n;
+      } else if (n.nameType == NameType.transliteration) {
+        transliteration ??= n;
+      }
+    }
+    return translation?.name ?? transliteration?.name ?? displayName;
+  }
+
   /// Primary display name: the first primary name, else canonical.
   String get displayName =>
       names.firstWhere(

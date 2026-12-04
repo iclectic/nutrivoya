@@ -22,6 +22,7 @@ class FoodSearchService {
     String query,
     Iterable<Food> foods, {
     UserProfile? profile,
+    Set<String> recentFoodIds = const <String>{},
   }) {
     final normalized = FoodName.normalize(query);
     if (normalized.isEmpty) return const [];
@@ -45,6 +46,11 @@ class FoodSearchService {
     results.sort((a, b) {
       final byRank = b.matchKind.rank.compareTo(a.matchKind.rank);
       if (byRank != 0) return byRank;
+      // Within a tier, foods the person logged recently come first.
+      final aRecent = recentFoodIds.contains(a.food.id) ? 1 : 0;
+      final bRecent = recentFoodIds.contains(b.food.id) ? 1 : 0;
+      final byRecent = bRecent.compareTo(aRecent);
+      if (byRecent != 0) return byRecent;
       // Tie-break: prefer foods with configured calorie data, then name.
       final aKcal =
           a.food.nutrientPer100g(NutrientCode.energyKcal) != null ? 1 : 0;
@@ -91,6 +97,24 @@ class FoodSearchService {
         matchKind: SearchMatchKind.exactAlias,
         matchedName: exactAlias.display,
       );
+    }
+
+    // Spelling variants that are not stored as aliases (dhaal ↔ dal).
+    final queryKey = FoodName.phoneticKey(normalizedQuery);
+    if (queryKey.length >= 2 && normalizedQuery.length >= 3) {
+      final phonetic = allNames.firstWhereOrNull((n) {
+        final key = FoodName.phoneticKey(n.normalized);
+        return key == queryKey &&
+            key.length >= 2 &&
+            n.normalized != normalizedQuery;
+      });
+      if (phonetic != null) {
+        return FoodSearchResult(
+          food: food,
+          matchKind: SearchMatchKind.phonetic,
+          matchedName: phonetic.display,
+        );
+      }
     }
 
     final cuisineMatch = (food.cuisine != null &&

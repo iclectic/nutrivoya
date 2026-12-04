@@ -249,7 +249,9 @@ class _FoodSearchScreenState extends ConsumerState<FoodSearchScreen> {
         return Card(
           margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           child: ListTile(
-            title: Text(food.displayName),
+            title: Text(
+              food.nameFor(Localizations.localeOf(context).languageCode),
+            ),
             subtitle: Text(
               [
                 if (food.cuisine != null) food.cuisine,

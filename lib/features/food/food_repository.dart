@@ -17,6 +17,7 @@ abstract class FoodRepository {
   Future<List<FoodSearchResult>> search(
     String query, {
     UserProfile? profile,
+    Set<String> recentFoodIds = const <String>{},
   });
 
   Future<Food?> getById(String id);
@@ -49,6 +50,7 @@ class CompositeFoodRepository implements FoodRepository {
   Future<List<FoodSearchResult>> search(
     String query, {
     UserProfile? profile,
+    Set<String> recentFoodIds = const <String>{},
   }) async {
     final local = LocalFoodDataset.all();
     final user = _userFoods?.call() ?? const <Food>[];
@@ -85,7 +87,12 @@ class CompositeFoodRepository implements FoodRepository {
     }
 
     final merged = [...local, ...user, ...remote];
-    return _searchService.search(query, merged, profile: profile);
+    return _searchService.search(
+      query,
+      merged,
+      profile: profile,
+      recentFoodIds: recentFoodIds,
+    );
   }
 
   @override
@@ -134,8 +141,14 @@ class LocalFoodRepository implements FoodRepository {
   Future<List<FoodSearchResult>> search(
     String query, {
     UserProfile? profile,
+    Set<String> recentFoodIds = const <String>{},
   }) async {
-    return _searchService.search(query, LocalFoodDataset.all(), profile: profile);
+    return _searchService.search(
+      query,
+      LocalFoodDataset.all(),
+      profile: profile,
+      recentFoodIds: recentFoodIds,
+    );
   }
 
   @override

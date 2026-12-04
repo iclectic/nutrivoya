@@ -77,6 +77,42 @@ class FoodName {
     return buffer.toString();
   }
 
+  /// Loose key for romanized spelling variants (dhal / daal / dal, chapati /
+  /// chapatti). Exact search still wins; this only connects spellings that
+  /// normalize differently.
+  ///
+  /// Non-Latin scripts are left as [normalize] so Devanagari, Gurmukhi and
+  /// Arabic queries are not rewritten.
+  static String phoneticKey(String input) {
+    final normalized = normalize(input);
+    if (!RegExp('[a-z]').hasMatch(normalized)) return normalized;
+    var s = normalized;
+    s = s.replaceAll('aa', 'a');
+    s = s.replaceAll('ee', 'i');
+    s = s.replaceAll('ii', 'i');
+    s = s.replaceAll('oo', 'u');
+    s = s.replaceAll('uu', 'u');
+    // Longer aspirated clusters first.
+    const folds = <String, String>{
+      'chh': 'c',
+      'kh': 'k',
+      'gh': 'g',
+      'jh': 'j',
+      'th': 't',
+      'dh': 'd',
+      'ph': 'f',
+      'bh': 'b',
+      'sh': 's',
+      'ch': 'c',
+    };
+    for (final entry in folds.entries) {
+      s = s.replaceAll(entry.key, entry.value);
+    }
+    s = s.replaceAll('h', '');
+    s = s.replaceAllMapped(RegExp(r'(.)\1+'), (match) => match[1]!);
+    return s;
+  }
+
   FoodName copyWith({
     String? name,
     String? languageCode,

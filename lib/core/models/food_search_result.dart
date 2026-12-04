@@ -8,6 +8,8 @@ enum SearchMatchKind {
   exactPrimary,
   /// Exact match on an alias.
   exactAlias,
+  /// Same phonetic key, different spelling (dhal / daal / dal).
+  phonetic,
   /// Match on user's familiar cuisine/region.
   cuisinePreferred,
   /// Starts-with match.
@@ -26,6 +28,8 @@ extension SearchMatchKindX on SearchMatchKind {
         return 100;
       case SearchMatchKind.exactAlias:
         return 90;
+      case SearchMatchKind.phonetic:
+        return 85;
       case SearchMatchKind.cuisinePreferred:
         return 80;
       case SearchMatchKind.prefix:

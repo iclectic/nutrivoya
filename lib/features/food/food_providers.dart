@@ -5,6 +5,7 @@ import '../../core/models/food_search_result.dart';
 import '../../features/profile/profile_controller.dart';
 import '../add_product/add_product_providers.dart';
 import '../barcode/barcode_providers.dart';
+import '../diary/diary_providers.dart';
 import 'data/usda_food_data_central_adapter.dart';
 import 'food_repository.dart';
 import 'food_search_service.dart';
@@ -41,7 +42,12 @@ final foodSearchResultsProvider =
   if (query.trim().isEmpty) return const [];
   final repo = ref.watch(foodRepositoryProvider);
   final profile = ref.watch(profileControllerProvider);
-  return repo.search(query, profile: profile);
+  final recent = ref.watch(recentFoodsProvider).valueOrNull ?? const [];
+  return repo.search(
+    query,
+    profile: profile,
+    recentFoodIds: recent.map((entry) => entry.foodId).toSet(),
+  );
 });
 
 /// A single food by id (for the details screen).
